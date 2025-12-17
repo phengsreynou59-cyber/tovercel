@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Combined Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #header {
+            color: black;
+        }
+        #hoverText {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 200px;
+        }
+        .hovered {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="header">Welcome!</h1>
+    
+    <h2>What is JavaScript?</h2>
+    <p>JavaScript is a programming language that runs in the browser. It is useful for creating dynamic and interactive web content.</p>
+    
+    <h2>Simple Calculation</h2>
+    <button id="calcBtn">Show Sum</button>
+    <p id="result"></p>
+
+    <h2>DOM Manipulation</h2>
+    <button id="changeTextBtn">Change Text</button>
+
+    <h2>Mouse Hover Event</h2>
+    <div id="hoverText">Hover over this text</div>
+
+    <h2>Event Handling (Form Submission)</h2>
+    <form id="myForm">
+        <label for="userInput">Please enter your name:</label>
+        <input type="text" id="userInput" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        // Simple Calculation
+        let num1 = 5;
+        let num2 = 10;
+
+        // Function to add two numbers
+        function addNumbers(a, b) {
+            return a + b;
+        }
+
+        // Show sum on button click
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            const sum = addNumbers(num1, num2);
+            document.getElementById('result').innerText = "The sum is: " + sum;
+        });
+
+        // Change text and color on button click
+        document.getElementById('changeTextBtn').addEventListener('click', function() {
+            document.getElementById('header').innerText = 'Text has been changed!';
+            document.getElementById('header').style.color = 'blue';
+        });
+
+        // Mouse Hover Event
+        const hoverTextElement = document.getElementById('hoverText');
+        hoverTextElement.addEventListener('mouseover', function() {
+            hoverTextElement.classList.add('hovered');
+            hoverTextElement.innerText = 'You are hovering over me!';
+        });
+
+        hoverTextElement.addEventListener('mouseout', function() {
+            hoverTextElement.classList.remove('hovered');
+            hoverTextElement.innerText = 'Hover over this text';
+        });
+
+        // Form Submission Event
+        document.getElementById('myForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the form from actually submitting
+
+            const inputValue = document.getElementById('userInput').value;
+            alert('Hello, ' + inputValue + '!');
+        });
+    </script>
+
+</body>
+</html>
